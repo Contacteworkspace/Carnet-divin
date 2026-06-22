@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#f6efd8">
+<title>Mon Carnet avec Jésus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --vellum:#f6efd8;
+    --vellum-deep:#ecdfb3;
+    --paper:#fffaf0;
+    --gold:#c9a227;
+    --gold-light:#e8c765;
+    --ink:#2e2a1f;
+    --ink-soft:#6b5a3c;
+    --blue:#2f4c7a;
+    --maroon:#7a3030;
+    --line:rgba(120,95,50,0.22);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:radial-gradient(1200px 800px at 50% -10%, #fff8e2 0%, var(--vellum) 45%, var(--vellum-deep) 100%);
+    font-family:'Cormorant Garamond', Georgia, serif;
+    color:var(--ink);
+    min-height:100vh;
+    position:relative;
+    overflow-x:hidden;
+  }
+  .bg-glow{
+    position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(600px 400px at 12% 8%, rgba(255,221,140,0.30), transparent 60%),
+      radial-gradient(700px 500px at 92% 28%, rgba(60,90,150,0.10), transparent 60%);
+  }
+
+  /* ---------- COVER ---------- */
+  .cover{ position:relative; text-align:center; padding:54px 20px 36px; max-width:680px; margin:0 auto; }
+  .halo{
+    position:absolute; width:230px; height:230px; border-radius:50%;
+    top:16px; left:50%; transform:translateX(-50%);
+    background:repeating-conic-gradient(from 0deg, rgba(255,221,140,.55) 0deg 4deg, transparent 4deg 18deg);
+    animation:spin 90s linear infinite; z-index:0;
+  }
+  @keyframes spin{ to{ transform:translateX(-50%) rotate(360deg); } }
+  @media (prefers-reduced-motion:reduce){ .halo{ animation:none; } }
+  .cross-wrap{ position:relative; height:124px; z-index:1; }
+  .cross{
+    width:16px; height:62px; background:linear-gradient(180deg,var(--gold-light),var(--gold));
+    position:absolute; left:50%; top:28px; transform:translateX(-50%); border-radius:3px;
+    box-shadow:0 0 20px rgba(201,162,39,.65);
+  }
+  .cross::before{
+    content:''; position:absolute; top:14px; left:-21px; width:58px; height:16px;
+    background:inherit; border-radius:3px; box-shadow:0 0 20px rgba(201,162,39,.65);
+  }
+  .dove{ position:absolute; width:52px; top:0; left:50%; transform:translateX(14px); fill:var(--gold); opacity:.85; }
+  h1.title{
+    font-family:'Cinzel', serif; font-size:clamp(26px,7vw,38px); font-weight:700;
+    margin:8px 0 4px; letter-spacing:.5px;
+    background:linear-gradient(180deg,#8a6d1f,var(--gold));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .subtitle-input{
+    border:none; border-bottom:1px dashed var(--gold); background:transparent; text-align:center;
+    font-family:'Cormorant Garamond',serif; font-style:italic; font-size:18px; color:var(--ink-soft);
+    padding:4px 8px; width:260px; max-width:80%; margin:4px auto 14px; display:block;
+  }
+  .subtitle-input:focus{ outline:none; border-bottom-color:var(--blue); }
+  .intro-text{ font-size:16px; color:var(--ink-soft); line-height:1.55; max-width:480px; margin:0 auto 22px; font-style:italic; }
+  .verse-card{
+    background:var(--paper); border:1px solid rgba(201,162,39,.4); border-radius:10px;
+    padding:16px 20px; margin:18px auto; max-width:480px;
+    box-shadow:0 4px 14px rgba(120,90,30,.08); position:relative;
+  }
+  .verse-card::before{ content:'✝'; display:block; color:var(--maroon); font-size:16px; margin-bottom:6px; }
+  .verse-text{ font-style:italic; font-size:17px; color:var(--ink); line-height:1.5; }
+  .verse-ref{ display:block; margin-top:8px; font-size:13px; letter-spacing:.5px; color:var(--gold); text-transform:uppercase; }
+
+  /* ---------- PAGES ---------- */
+  main#pages{ max-width:680px; margin:0 auto; padding:0 16px 130px; }
+  .page{
+    background:var(--paper); border:1px solid rgba(201,162,39,.35); border-radius:14px;
+    box-shadow:0 8px 24px rgba(120,90,30,.10); margin-bottom:46px; padding:22px 20px 26px; position:relative;
+  }
+  .page-deco{ display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:14px; }
+  .page-deco .line{ flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--blue) 50%,var(--gold) 70%,transparent); }
+  .mini-cross{
+    width:8px; height:26px; background:linear-gradient(180deg,var(--gold-light),var(--gold));
+    position:relative; border-radius:2px; flex-shrink:0;
+  }
+  .mini-cross::before{ content:''; position:absolute; top:6px; left:-9px; width:26px; height:8px; background:inherit; border-radius:2px; }
+  .page-num{ position:absolute; top:10px; right:16px; font-size:11px; letter-spacing:1px; color:rgba(120,95,50,.5); }
+  .shepherd-wrap{ display:flex; justify-content:center; margin:6px 0 16px; opacity:.85; }
+  .shepherd{ width:62px; fill:var(--gold); }
+  textarea.journal-textarea{
+    width:100%; border:none; outline:none; resize:none; overflow:hidden;
+    background-image:repeating-linear-gradient(to bottom, transparent 0 30px, var(--line) 30px 31px);
+    background-color:transparent;
+    font-family:'Caveat', cursive; font-size:22px; line-height:31px; color:var(--ink);
+    min-height:280px; padding-top:2px;
+  }
+  textarea.journal-textarea::placeholder{ color:#b9a778; font-family:'Cormorant Garamond', serif; font-style:italic; font-size:17px; }
+  textarea.journal-textarea:focus{ box-shadow:inset 0 0 0 2px rgba(47,76,122,.18); border-radius:4px; }
+
+  /* ---------- CONTROLS ---------- */
+  #resetBtn{
+    position:fixed; top:14px; right:14px; z-index:5; width:38px; height:38px; border-radius:50%;
+    background:var(--paper); border:1px solid rgba(201,162,39,.5); color:var(--gold); font-size:18px; cursor:pointer;
+    box-shadow:0 2px 8px rgba(120,90,30,.15);
+  }
+  #resetBtn:focus-visible{ outline:2px solid var(--blue); outline-offset:2px; }
+  #savedIndicator{
+    position:fixed; top:18px; right:60px; z-index:5; font-size:12px; color:var(--gold); opacity:0;
+    transition:opacity .6s ease; background:var(--paper); padding:4px 10px; border-radius:12px;
+    border:1px solid rgba(201,162,39,.3); font-family:'Cormorant Garamond',serif;
+  }
+  #savedIndicator.show{ opacity:1; }
+  #storageNotice{
+    display:none; max-width:680px; margin:14px auto 0; padding:10px 38px 10px 16px;
+    background:var(--paper); border:1px solid rgba(201,162,39,.45); border-radius:10px;
+    font-size:14px; color:var(--ink-soft); text-align:center; position:relative;
+  }
+  #storageNotice button{
+    position:absolute; top:6px; right:8px; background:none; border:none;
+    color:var(--ink-soft); font-size:15px; cursor:pointer; line-height:1;
+  }
+
+  @media (max-width:420px){
+    .halo{ width:185px; height:185px; }
+    .cross-wrap{ height:106px; }
+  }
+</style>
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <button id="resetBtn" aria-label="Effacer le carnet" title="Effacer le carnet">⟲</button>
+  <div id="savedIndicator">✓ Enregistré</div>
+  <div id="storageNotice">
+    <button id="noticeClose" aria-label="Fermer">✕</button>
+    Pour que ton carnet s'enregistre vraiment et marche hors wifi, télécharge ce fichier et ouvre-le dans ton navigateur (et non dans cet aperçu de discussion).
+  </div>
+
+  <header class="cover">
+    <div class="halo" aria-hidden="true"></div>
+    <div class="cross-wrap" aria-hidden="true">
+      <div class="cross"></div>
+      <svg class="dove" viewBox="0 0 100 60" aria-hidden="true">
+        <path d="M50 30 C40 10, 10 15, 5 30 C20 28, 35 32, 50 38 C65 32, 80 28, 95 30 C90 15, 60 10, 50 30 Z"/>
+        <circle cx="50" cy="28" r="3"/>
+      </svg>
+    </div>
+    <h1 class="title">Mon Carnet avec Jésus</h1>
+    <input id="titleInput" class="subtitle-input" type="text" placeholder="Le carnet de ..." aria-label="Personnalise le titre de ton carnet">
+    <p class="intro-text">Écris ici tout ce que tu veux : tes journées, tes prières, tes pensées, tes rêves. Ce carnet n'a pas de fin — continue de faire défiler pour avoir toujours une nouvelle page.</p>
+    <div class="verse-card">
+      <div class="verse-text">Laissez les petits enfants, et ne les empêchez pas de venir à moi; car le royaume des cieux est pour ceux qui leur ressemblent.</div>
+      <span class="verse-ref">Matthieu 19:14</span>
+    </div>
+  </header>
+
+  <main id="pages"></main>
+
+<script>
+(function(){
+  const VERSES = [
+    {ref:"Matthieu 19:14", text:"Laissez les petits enfants, et ne les empêchez pas de venir à moi; car le royaume des cieux est pour ceux qui leur ressemblent."},
+    {ref:"Jean 3:16", text:"Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle."},
+    {ref:"Matthieu 11:28", text:"Venez à moi, vous tous qui êtes fatigués et chargés, et je vous donnerai du repos."},
+    {ref:"Jean 14:6", text:"Je suis le chemin, la vérité, et la vie."},
+    {ref:"Jean 13:34", text:"Je vous donne un commandement nouveau: aimez-vous les uns les autres, comme je vous ai aimés."},
+    {ref:"1 Corinthiens 13:4", text:"L'amour est patient, il est plein de bonté; l'amour n'est point envieux."},
+    {ref:"Matthieu 5:16", text:"Que votre lumière luise ainsi devant les hommes, afin qu'ils voient vos bonnes œuvres."},
+    {ref:"Jean 8:12", text:"Je suis la lumière du monde; celui qui me suit ne marchera pas dans les ténèbres."},
+    {ref:"Philippiens 4:13", text:"Je puis tout par celui qui me fortifie."},
+    {ref:"Matthieu 28:20", text:"Et voici, je suis avec vous tous les jours, jusqu'à la fin du monde."},
+    {ref:"Jean 16:33", text:"Je vous ai dit ces choses, afin que vous ayez la paix en moi."},
+    {ref:"Hébreux 13:8", text:"Jésus-Christ est le même hier, aujourd'hui, et éternellement."}
+  ];
+
+  const SHEPHERD_SVG = '<svg class="shepherd" viewBox="0 0 120 160" aria-hidden="true">'+
+    '<circle cx="60" cy="28" r="22" fill="none" stroke="currentColor" stroke-width="2" opacity="0.45"/>'+
+    '<circle cx="60" cy="30" r="12" fill="currentColor"/>'+
+    '<path d="M60 42 C30 50, 25 110, 35 150 L85 150 C95 110, 90 50, 60 42 Z" fill="currentColor"/>'+
+    '<path d="M75 58 C95 58, 100 48, 102 18" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/>'+
+    '<ellipse cx="20" cy="140" rx="14" ry="10" fill="currentColor" opacity="0.85"/>'+
+    '<circle cx="8" cy="135" r="6" fill="currentColor" opacity="0.85"/>'+
+    '</svg>';
+
+  const STORAGE_KEY = 'carnet-jesus-journal-v1';
+  const pagesEl = document.getElementById('pages');
+  const titleInput = document.getElementById('titleInput');
+  const savedIndicator = document.getElementById('savedIndicator');
+  const resetBtn = document.getElementById('resetBtn');
+  const storageNotice = document.getElementById('storageNotice');
+  const noticeClose = document.getElementById('noticeClose');
+
+  let state = { title:'', pages:[] };
+  let lastVerseIndex = 0;
+  let saveTimer = null;
+  let addingPage = false;
+  let storageOK = true;
+
+  function testStorage(){
+    try{
+      localStorage.setItem('__carnet_test__', '1');
+      localStorage.removeItem('__carnet_test__');
+      return true;
+    }catch(e){
+      return false;
+    }
+  }
+
+  function nextVerseIndex(){
+    lastVerseIndex = (lastVerseIndex + 1) % VERSES.length;
+    return lastVerseIndex;
+  }
+
+  function autoResize(ta){
+    ta.style.height = 'auto';
+    ta.style.height = (ta.scrollHeight + 4) + 'px';
+  }
+
+  function buildPageElement(pageData, index){
+    const page = document.createElement('div');
+    page.className = 'page';
+
+    const num = document.createElement('div');
+    num.className = 'page-num';
+    num.textContent = 'PAGE ' + (index + 1);
+    page.appendChild(num);
+
+    const deco = document.createElement('div');
+    deco.className = 'page-deco';
+    deco.innerHTML = '<span class="line"></span><span class="mini-cross"></span><span class="line"></span>';
+    page.appendChild(deco);
+
+    if (index % 3 === 0){
+      const sw = document.createElement('div');
+      sw.className = 'shepherd-wrap';
+      sw.innerHTML = SHEPHERD_SVG;
+      page.appendChild(sw);
+    }
+
+    const verse = VERSES[pageData.verseIndex];
+    const vc = document.createElement('div');
+    vc.className = 'verse-card';
+    vc.innerHTML = '<div class="verse-text">' + verse.text + '</div><span class="verse-ref">' + verse.ref + '</span>';
+    page.appendChild(vc);
+
+    const ta = document.createElement('textarea');
+    ta.className = 'journal-textarea';
+    ta.placeholder = "Continue d'écrire ici...";
+    ta.value = pageData.text || '';
+    page.appendChild(ta);
+
+    ta.addEventListener('input', function(){
+      pageData.text = ta.value;
+      autoResize(ta);
+      scheduleSave();
+      maybeAddPage();
+    });
+
+    requestAnimationFrame(function(){ autoResize(ta); });
+
+    return page;
+  }
+
+  function addPage(initialText){
+    const verseIndex = nextVerseIndex();
+    const pageData = { text: initialText || '', verseIndex: verseIndex };
+    state.pages.push(pageData);
+    const el = buildPageElement(pageData, state.pages.length - 1);
+    pagesEl.appendChild(el);
+    scheduleSave();
+  }
+
+  function maybeAddPage(){
+    if (addingPage) return;
+    const remaining = document.documentElement.scrollHeight - window.scrollY - window.innerHeight;
+    if (remaining < 700){
+      addingPage = true;
+      addPage('');
+      requestAnimationFrame(function(){ addingPage = false; });
+    }
+  }
+
+  function scheduleSave(){
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveNow, 800);
+  }
+
+  function showSaved(){
+    savedIndicator.classList.add('show');
+    setTimeout(function(){ savedIndicator.classList.remove('show'); }, 1400);
+  }
+
+  function saveNow(){
+    if (!storageOK) return;
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      showSaved();
+    }catch(e){
+      console.warn('Sauvegarde locale indisponible sur cet appareil.');
+    }
+  }
+
+  function loadState(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw){
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.pages) && parsed.pages.length > 0){
+          state = parsed;
+          lastVerseIndex = state.pages[state.pages.length - 1].verseIndex;
+          return true;
+        }
+      }
+    }catch(e){
+      /* pas de donnée existante : on repart à zéro */
+    }
+    return false;
+  }
+
+  function renderAll(){
+    pagesEl.innerHTML = '';
+    titleInput.value = state.title || '';
+    state.pages.forEach(function(pageData, i){
+      const el = buildPageElement(pageData, i);
+      pagesEl.appendChild(el);
+    });
+  }
+
+  titleInput.addEventListener('input', function(){
+    state.title = titleInput.value;
+    scheduleSave();
+  });
+
+  resetBtn.addEventListener('click', async function(){
+    const ok = confirm('Veux-tu vraiment effacer tout ton carnet ? Cette action est définitive.');
+    if (!ok) return;
+    state = { title:'', pages:[] };
+    lastVerseIndex = 0;
+    try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+    renderAll();
+    addPage('');
+  });
+
+  let scrollScheduled = false;
+  window.addEventListener('scroll', function(){
+    if (scrollScheduled) return;
+    scrollScheduled = true;
+    requestAnimationFrame(function(){ maybeAddPage(); scrollScheduled = false; });
+  });
+  window.addEventListener('resize', function(){ maybeAddPage(); });
+
+  if (noticeClose){
+    noticeClose.addEventListener('click', function(){
+      storageNotice.style.display = 'none';
+    });
+  }
+
+  (function init(){
+    storageOK = testStorage();
+    if (!storageOK && storageNotice){ storageNotice.style.display = 'block'; }
+    const hadData = loadState();
+    if (hadData){
+      renderAll();
+    } else {
+      addPage('');
+    }
+    setTimeout(maybeAddPage, 300);
+  })();
+})();
+</script>
+</body>
+</html>
